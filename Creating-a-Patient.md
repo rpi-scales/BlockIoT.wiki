@@ -30,7 +30,7 @@ We can check this by searching the patient value table to determine if a patient
 * Republish both the EMR dictionary and the patient folder
 
 **If the patient is not registered:**
-* A new folder must be created with the title: '"first_name="+first_name+"last_name="+last_name+"DOB="+DOB'. Titles are important because they allow for quick confirmation that correct data is added to the system. 
+* A new folder must be created with the title: `"first_name="+first_name+"last_name="+last_name+"DOB="+DOB`. Titles are important because they allow for quick confirmation that correct data is added to the system. 
 * Because we are dealing with an EMR system, simply insert a JSON file titled "config" that contains the patient's biometrics(first name, last name, DOB). 
 * Use the scheme above(same as the folder title) to generate a key in IPFS. We are assuming that each patient has a distinct first name, last name or date of birth. 
 * Updating the EMR dictionary by adding the new IPNS key as the value of the EMR ID and also update the patient values dictionary with the above scheme as the key, and the IPNS key as the value. 
@@ -67,14 +67,14 @@ We can check this by searching the patient value table to determine if a patient
 **Patient is already registered:**
 * If a patient is already registered, then he/she must already have an IPNS key with data inside. 
 * Use the patient values dictionary to retrieve the patient's folder. 
-* Insert a JSON file with the scheme '"identifier1="+identifier1 + "identifier2=" +identifier2 +...' that contains a copy of the device's data. 
+* Insert a JSON file with the scheme `"identifier1="+identifier1 + "identifier2=" +identifier2 +...` that contains a copy of the device's data. 
 * Because the device has now registered the patient, an entry must be placed in the device dictionary in which the identifier scheme will point to the new patient's IPNS key.
 * Republish both the device dictionary and the patient folder
 
 **If the patient is not registered:**
-* A new folder must be created with the title: '"identifier1="+identifier1 + "identifier2=" +identifier2 +...'.
-* Insert a JSON file with the scheme '"identifier1="+identifier1 + "identifier2=" +identifier2 +...' that contains a copy of the device's data. 
+* A new folder must be created with the title: `"identifier1="+identifier1 + "identifier2=" +identifier2 +...`.
+* Insert a JSON file with the scheme `"identifier1="+identifier1 + "identifier2=" +identifier2 +...` that contains a copy of the device's data. 
 * Because the device has now registered the patient, an entry must be placed in the device dictionary in which the identifier scheme will point to the new patient's IPNS key.
-* Use the patient's biometrics in the scheme of '"first_name="+first_name+"last_name="+last_name+"DOB="+DOB' to generate a key in IPFS. We are assuming that each patient has a distinct first name, last name or date of birth. 
+* Use the patient's biometrics in the scheme of `"first_name="+first_name+"last_name="+last_name+"DOB="+DOB` to generate a key in IPFS. We are assuming that each patient has a distinct first name, last name or date of birth. 
 * Update the device dictionary by adding the new IPNS key and the device's identifiers. Also update the patient values dictionary with the above scheme as the key, and the IPNS key as the value. 
 * Publish all dictionaries, and patient data to IPFS. 
