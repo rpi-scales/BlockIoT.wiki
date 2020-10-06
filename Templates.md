@@ -23,4 +23,4 @@ In this case, "compliance" is a label the system is looking for when it comes to
     "patient_id":"12d345",
     "medication_id":"678f9",
     "Pills Taken":"0"
-}`, the system 
+}`, it is clear that this specific device does not use the keyword "compliance", but instead it uses "Pills Taken". Therefore, the system would need to use the device's identifiers to recognize that type of data that is coming into the system. 
